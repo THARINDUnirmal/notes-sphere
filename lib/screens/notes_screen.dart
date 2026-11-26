@@ -115,7 +115,7 @@ class _NotesScreenState extends State<NotesScreen> {
                         crossAxisCount: 2,
                         crossAxisSpacing: AppConstants.kDefaultPdding,
                         mainAxisSpacing: AppConstants.kDefaultPdding,
-                        childAspectRatio: 6 / 4,
+                        childAspectRatio: 6 / 5,
                       ),
                       itemCount: noteWithCategeory.length,
                       itemBuilder: (context, index) {

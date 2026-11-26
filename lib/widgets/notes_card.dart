@@ -6,51 +6,42 @@ import 'package:notes_sphere/utils/colors.dart';
 class NotesCard extends StatelessWidget {
   final String cardTiltle;
   final int noOfNotes;
-
-  const NotesCard({
-    super.key,
-    required this.cardTiltle,
-    required this.noOfNotes,
-  });
+  const NotesCard(
+      {super.key, required this.cardTiltle, required this.noOfNotes});
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(
-        AppConstants.kDefaultPdding,
-      ),
-      width: MediaQuery.of(context).size.width * 0.45,
-      height: MediaQuery.of(context).size.height * 0.16,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(
-          AppConstants.kDefaultPdding,
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.all(18),
+        width: MediaQuery.of(context).size.width * .45,
+        constraints: const BoxConstraints(minHeight: 132),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+              colors: [AppColor.kCardColor, AppColor.kCardColor.withBlue(55)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight),
+          borderRadius: BorderRadius.circular(AppConstants.cardRadius),
+          border: Border.all(color: AppColor.kBorderColor),
         ),
-        color: AppColor.kCardColor,
-        boxShadow: const [
-          BoxShadow(
-            blurRadius: 10,
-            color: Colors.black,
-            offset: Offset(0, 5),
-          )
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            maxLines: 1,
-            cardTiltle,
-            style: AppTextStyles.appSubTitle.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          Text(
-            "$noOfNotes notes",
-            style: AppTextStyles.appSmallDescription.copyWith(
-                color: AppColor.kWhiteColor.withOpacity(0.5), fontSize: 16),
-          )
-        ],
-      ),
-    );
-  }
+        child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(
+                      color: AppColor.kFaBuColor.withOpacity(.16),
+                      borderRadius: BorderRadius.circular(13)),
+                  child: const Icon(Icons.folder_rounded,
+                      color: AppColor.kFaBuColor, size: 21)),
+              const SizedBox(height: 15),
+              Text(cardTiltle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.appSubTitle.copyWith(fontSize: 17)),
+              const SizedBox(height: 4),
+              Text("$noOfNotes ${noOfNotes == 1 ? 'note' : 'notes'}",
+                  style: AppTextStyles.appSmallDescription),
+            ]),
+      );
 }

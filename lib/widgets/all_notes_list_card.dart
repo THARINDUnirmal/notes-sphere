@@ -3,89 +3,29 @@ import 'package:notes_sphere/utils/app_constants.dart';
 import 'package:notes_sphere/utils/app_text_styles.dart';
 import 'package:notes_sphere/utils/colors.dart';
 
-class AllNotesListCard extends StatefulWidget {
+class AllNotesListCard extends StatelessWidget {
   final String title;
   final String cardContent;
   final Future Function() methordToUpdate;
   final Future Function() methordToDelete;
-
-  const AllNotesListCard({
-    super.key,
-    required this.title,
-    required this.cardContent,
-    required this.methordToUpdate,
-    required this.methordToDelete,
-  });
+  const AllNotesListCard({super.key, required this.title, required this.cardContent, required this.methordToUpdate, required this.methordToDelete});
 
   @override
-  State<AllNotesListCard> createState() => _AllNotesListCardState();
-}
-
-class _AllNotesListCardState extends State<AllNotesListCard> {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(10),
-      width: MediaQuery.of(context).size.width * 0.45,
-      height: MediaQuery.of(context).size.height * 0.3,
-      decoration: BoxDecoration(
-        color: AppColor.kCardColor,
-        borderRadius: BorderRadius.circular(
-          AppConstants.kDefaultPdding,
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              IconButton(
-                onPressed: widget.methordToUpdate,
-                icon: Icon(
-                  Icons.edit_outlined,
-                  size: 30,
-                  color: AppColor.kWhiteColor.withOpacity(0.6),
-                ),
-              ),
-              const SizedBox(
-                width: 10,
-              ),
-              IconButton(
-                onPressed: widget.methordToDelete,
-                icon: Icon(
-                  Icons.delete_outline,
-                  size: 30,
-                  color: AppColor.kWhiteColor.withOpacity(0.6),
-                ),
-              ),
-              const SizedBox(
-                width: 10,
-              ),
-            ],
-          ),
-          const SizedBox(
-            height: 15,
-          ),
-          Text(
-            widget.title,
-            style: AppTextStyles.appSubTitle,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-          const SizedBox(
-            height: 10,
-          ),
-          Text(
-            widget.cardContent,
-            style: AppTextStyles.appSmallDescription.copyWith(
-              color: AppColor.kWhiteColor.withOpacity(0.6),
-            ),
-            maxLines: 6,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(15),
+    width: MediaQuery.of(context).size.width * .45,
+    decoration: BoxDecoration(color: AppColor.kCardColor, borderRadius: BorderRadius.circular(AppConstants.cardRadius), border: Border.all(color: AppColor.kBorderColor)),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(children: [
+        const Icon(Icons.sticky_note_2_rounded, color: AppColor.kFaBuColor, size: 19),
+        const Spacer(),
+        IconButton(visualDensity: VisualDensity.compact, onPressed: methordToUpdate, icon: const Icon(Icons.edit_rounded, size: 18, color: AppColor.kMutedColor)),
+        IconButton(visualDensity: VisualDensity.compact, onPressed: methordToDelete, icon: const Icon(Icons.delete_outline_rounded, size: 18, color: Color(0xFFFF718B))),
+      ]),
+      const SizedBox(height: 8),
+      Text(title, style: AppTextStyles.appSubTitle.copyWith(fontSize: 17), maxLines: 2, overflow: TextOverflow.ellipsis),
+      const SizedBox(height: 9),
+      Expanded(child: Text(cardContent, style: AppTextStyles.appSmallDescription.copyWith(color: AppColor.kMutedColor), maxLines: 7, overflow: TextOverflow.ellipsis)),
+    ]),
+  );
 }
